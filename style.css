@@ -1,0 +1,147 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffb199);
+    color:white;
+    text-align:center;
+    position:relative;
+}
+
+/* Main Card */
+
+.container{
+    z-index:2;
+    padding:40px;
+    width:80%;
+    max-width:750px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.12);
+    border-radius:25px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    animation: glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.3rem;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.heart{
+    font-size:4rem;
+    animation: heartbeat 1s infinite;
+}
+
+/* Button */
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6ee;
+}
+
+/* Floating Hearts */
+
+.floating-hearts span{
+    position:absolute;
+    bottom:-50px;
+    color:rgba(255,255,255,0.8);
+    animation: float 10s linear infinite;
+    font-size:22px;
+}
+
+/* Animations */
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes heartbeat{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+
+    to{
+        text-shadow:0 0 25px #fff, 0 0 40px #ffdde1;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2.5rem;
+    }
+
+    p{
+        font-size:1rem;
+    }
+
+    .container{
+        width:90%;
+        padding:25px;
+    }
+}
